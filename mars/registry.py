@@ -24,19 +24,19 @@ SUPPORTED_PROVIDERS = ["anthropic", "openai", "gemini", "openrouter"]
 # both through OpenRouter still enforces the different-family rule.
 
 # provider -> (model_id, display label) for the FRONTIER (max-quality) tier.
-# NOTE: GPT-6 Astra is OpenAI's flagship (since 2026-09-03). Its GPT-6 siblings are Sol
+# NOTE: GPT-6.3 Astra is OpenAI's frontier model. Its GPT-6 siblings are Sol
 # (balanced tier) and Luna (validation tier). "GPT-5.6 Astra" is not a real model.
 FRONTIER_MODELS = {
-    "anthropic":  ("claude-fable-5-1",                  "Claude Fable 5.1         - Mythos-class frontier flagship"),
-    "openai":     ("gpt-6-astra",                       "GPT-6 Astra              - OpenAI frontier flagship"),
+    "anthropic":  ("claude-fable-5-2",                  "Claude Fable 5.2         - Mythos-class frontier flagship"),
+    "openai":     ("gpt-6.3-astra",                       "GPT-6.3 Astra              - OpenAI frontier flagship"),
     "gemini":     ("gemini/gemini-3.1-pro-preview",     "Gemini 3.1 Pro Preview   - Google frontier (3.5 Pro not yet released)"),
-    "openrouter": ("openai/gpt-6-astra",                "OpenRouter               - any model via one key (edit the slug)"),
+    "openrouter": ("openai/gpt-6.3-astra",                "OpenRouter               - any model via one key (edit the slug)"),
 }
 
 # provider -> (model_id, display label) for the BALANCED (lower-cost, still peer-grade) tier.
 # Pair like-for-like: run BOTH debaters from the same tier, or the weaker one just concedes.
-# OpenAI and Anthropic use the rung just below their flagship: GPT-6.1 Sol sits under GPT-6 Astra,
-# Claude Opus 5.5 under Fable 5.1. Gemini uses its demoted flagship (2.5 Pro, flagship until
+# OpenAI and Anthropic use the rung just below their flagship: GPT-6.2 Sol sits under GPT-6.3 Astra,
+# Claude Opus 5.5 under Fable 5.2. Gemini uses its demoted flagship (2.5 Pro, flagship until
 # 3.1 Pro). All three are peer-grade.
 #
 # CAUTION: gemini-2.5-pro is scheduled to retire 2026-10-16. Revisit this entry before then -
@@ -44,10 +44,10 @@ FRONTIER_MODELS = {
 # already shut down 2026-03-09). If nothing has replaced it by then, fall back to matching
 # FRONTIER_MODELS["gemini"] rather than shipping a dead model ID.
 BALANCED_MODELS = {
-    "anthropic":  ("claude-opus-5-5",                  "Claude Opus 5.5          - balanced, one tier below Fable 5.1"),
-    "openai":     ("gpt-6.1-sol",                       "GPT-6.1 Sol              - balanced, one tier below GPT-6 Astra"),
+    "anthropic":  ("claude-opus-5-5",                  "Claude Opus 5.5          - balanced, one tier below Fable 5.2"),
+    "openai":     ("gpt-6.2-sol",                       "GPT-6.2 Sol              - balanced, one tier below GPT-6.3 Astra"),
     "gemini":     ("gemini/gemini-2.5-pro",             "Gemini 2.5 Pro           - balanced, demoted flagship (retires 2026-10-16 - revisit then)"),
-    "openrouter": ("openai/gpt-6.1-sol",                "OpenRouter               - any model via one key (edit the slug)"),
+    "openrouter": ("openai/gpt-6.2-sol",                "OpenRouter               - any model via one key (edit the slug)"),
 }
 
 # provider -> cheapest model, used for the 1-token key-validation ping (near-zero cost).
